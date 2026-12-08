@@ -36,7 +36,7 @@ jobs:
         with:
           packages: "platforms;android-36 build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build signed APK
+      - name: Build release and debug APKs
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
           SIGN_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -45,9 +45,10 @@ jobs:
           umask 077
           trap 'rm -f "$SIGN_FILE"' EXIT
           printf '%s' "$KEYSTORE" | base64 -d > "$SIGN_FILE"
-          ./gradlew :app:assembleRelease
+          ./gradlew :app:assembleRelease :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "manat-${GITHUB_REF_NAME}-debug.apk"
           cp app/build/outputs/apk/release/app-release.apk "manat-${GITHUB_REF_NAME}.apk"
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "manat-${GITHUB_REF_NAME}.apk" --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" "manat-${GITHUB_REF_NAME}.apk" "manat-${GITHUB_REF_NAME}-debug.apk" --verify-tag --generate-notes

@@ -27,17 +27,24 @@ public class CountdownWidget extends AppWidgetProvider {
 
     static void refresh(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        int[] ids = manager.getAppWidgetIds(new ComponentName(context, CountdownWidget.class));
-        new CountdownWidget().onUpdate(context, manager, ids);
+        for (CountdownWidget widget : new CountdownWidget[]{new CountdownWidget(), new TallCountdownWidget()}) {
+            int[] ids = manager.getAppWidgetIds(new ComponentName(context, widget.getClass()));
+            widget.onUpdate(context, manager, ids);
+        }
     }
+
+    protected int layout() { return R.layout.countdown; }
 
     @Override public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
         SharedPreferences prefs = context.getSharedPreferences("countdown", Context.MODE_PRIVATE);
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.countdown);
+        RemoteViews views = new RemoteViews(context.getPackageName(), layout());
         if (prefs.contains("date")) {
             LocalDate date = LocalDate.parse(prefs.getString("date", ""));
             views.setTextViewText(R.id.event, prefs.getString("title", ""));
             views.setTextViewText(R.id.count, count(LocalDate.now(), date));
+            if (layout() == R.layout.countdown_tall) {
+                views.setTextViewText(R.id.date, date.toString().replace("-", "\n"));
+            }
         }
         PendingIntent edit = PendingIntent.getActivity(context, 0, new Intent(context, Main.class),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);

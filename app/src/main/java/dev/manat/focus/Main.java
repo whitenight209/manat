@@ -58,15 +58,21 @@ public class Main extends Activity {
         form.addView(save);
         AppWidgetManager manager = AppWidgetManager.getInstance(this);
         Button pin = new Button(this);
-        pin.setText("홈 화면에 위젯 추가");
-        pin.setOnClickListener(v -> {
-            if (!saveEvent()) return;
-            if (!manager.isRequestPinAppWidgetSupported() ||
-                    !manager.requestPinAppWidget(new ComponentName(this,CountdownWidget.class),null,null)) {
-                Toast.makeText(this,"홈 화면을 길게 눌러 위젯에서 마나트 디데이를 선택하세요.",Toast.LENGTH_LONG).show();
-            }
-        });
+        pin.setText("기본 위젯 추가");
+        pin.setOnClickListener(v -> pinWidget(manager, CountdownWidget.class));
         form.addView(pin);
+        Button tall = new Button(this);
+        tall.setText("세로형 위젯 추가 (1×4)");
+        tall.setOnClickListener(v -> pinWidget(manager, TallCountdownWidget.class));
+        form.addView(tall);
+    }
+
+    private void pinWidget(AppWidgetManager manager, Class<? extends CountdownWidget> provider) {
+        if (!saveEvent()) return;
+        if (!manager.isRequestPinAppWidgetSupported() ||
+                !manager.requestPinAppWidget(new ComponentName(this, provider), null, null)) {
+            Toast.makeText(this,"홈 화면을 길게 눌러 위젯에서 마나트 디데이를 선택하세요.",Toast.LENGTH_LONG).show();
+        }
     }
 
     private boolean saveEvent() {

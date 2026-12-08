@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="4dp"
+    android:background="@drawable/card">
+    <TextView android:id="@+id/event" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:maxLines="4" android:ellipsize="end" android:textColor="#D8E8CE"
+        android:textSize="14sp" android:text="날짜 선택"/>
+    <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="48dp"
+        android:gravity="center" android:maxLines="1" android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="24sp" android:autoSizeStepGranularity="1sp"
+        android:textColor="#FFFFFF" android:textStyle="bold" android:text="D-Day"/>
+    <TextView android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#D8E8CE" android:textSize="14sp"/>
+</LinearLayout>

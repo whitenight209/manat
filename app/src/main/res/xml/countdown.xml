@@ -1,0 +1,4 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="120dp" android:minHeight="56dp" android:resizeMode="horizontal|vertical"
+    android:initialLayout="@layout/countdown" android:widgetCategory="home_screen"
+    android:updatePeriodMillis="1800000"/>

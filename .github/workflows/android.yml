@@ -51,4 +51,7 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "manat-${GITHUB_REF_NAME}.apk" "manat-${GITHUB_REF_NAME}-debug.apk" --verify-tag --generate-notes
+        run: |
+          gh release create "$GITHUB_REF_NAME" "manat-${GITHUB_REF_NAME}.apk" --verify-tag --prerelease --latest=false \
+            --title "마나트 설치 테스트 · $GITHUB_REF_NAME" \
+            --notes "접근성 서비스와 권한 선언을 제거한 설치 확인용 빌드입니다. 일정은 저장할 수 있지만 앱 차단은 작동하지 않습니다. 기존 정식 버전 사용자는 설치하지 마세요."

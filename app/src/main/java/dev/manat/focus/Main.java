@@ -1,6 +1,5 @@
 package dev.manat.focus;
 
-import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -9,19 +8,16 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.core.view.WindowCompat;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityManager;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.color.MaterialColors;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -35,7 +31,7 @@ public class Main extends AppCompatActivity {
     private Rules rules;
     private Updates updates;
     private EditText search;
-    private TextView status, summary, empty;
+    private TextView empty;
     private MaterialButton filter;
     private boolean scheduledOnly, loaded;
     private int generation;
@@ -85,19 +81,12 @@ public class Main extends AppCompatActivity {
         MaterialButton updateButton = overview.findViewById(R.id.updates);
         updates.app.observe(this, result -> updateButton.setText(result.release() == null ? "업데이트" : "새 버전"));
         updateButton.setOnClickListener(v -> new UpdateDialog().show(getSupportFragmentManager(), "updates"));
-        status = overview.findViewById(R.id.status);
-        summary = overview.findViewById(R.id.summary);
         empty = header.findViewById(R.id.empty);
         filter = header.findViewById(R.id.filter);
         filter.setOnClickListener(v -> {
             scheduledOnly = !scheduledOnly;
             refresh();
         });
-        overview.findViewById(R.id.access).setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
-                .setTitle("앱 차단을 위한 접근성 권한").setMessage(R.string.disclosure)
-                .setNegativeButton("취소", null)
-                .setPositiveButton("설정 열기", (dialog, which) ->
-                        startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))).show());
         search = header.findViewById(R.id.search);
         if (state != null) search.setText(state.getString("query"));
         search.addTextChangedListener(new TextWatcher() {
@@ -150,9 +139,6 @@ public class Main extends AppCompatActivity {
     }
 
     void refresh() {
-        boolean enabled = getSystemService(AccessibilityManager.class)
-                .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK).stream()
-                .anyMatch(s -> Guard.class.getName().equals(s.getResolveInfo().serviceInfo.name));
         String query = search.getText().toString().trim().toLowerCase(Locale.ROOT);
         int count = 0;
         int previous = adapter.rows.size();
@@ -163,9 +149,6 @@ public class Main extends AppCompatActivity {
             if ((!scheduledOnly || scheduled) && app.label().toLowerCase(Locale.ROOT).contains(query))
                 adapter.rows.add(app);
         }
-        status.setText(enabled ? "앱 차단 켜짐" : "앱 차단 꺼짐");
-        summary.setText(!enabled ? "접근성 서비스를 켜세요." :
-                count == 0 ? "차단할 앱을 선택하세요." : "매일 앱 " + count + "개의 사용을 제한해요.");
         filter.setText(scheduledOnly ? "전체 보기" : "설정한 앱 " + count);
         filter.setIconResource(scheduledOnly ? R.drawable.ic_check : R.drawable.ic_schedule);
         empty.setVisibility(adapter.rows.isEmpty() ? View.VISIBLE : View.GONE);

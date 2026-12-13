@@ -1,0 +1,9 @@
+<resources>
+    <color name="launcher_bg">#5446D5</color>
+    <color name="primary">#5044C7</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="container">#E6E1FF</color>
+    <color name="on_container">#302288</color>
+    <color name="surface">#F8F8FF</color>
+    <color name="card_surface">#FFFFFF</color>
+</resources>

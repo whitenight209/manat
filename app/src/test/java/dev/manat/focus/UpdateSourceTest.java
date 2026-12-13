@@ -61,8 +61,8 @@ public class UpdateSourceTest {
     @Test public void contentCannotChangeRulesOrRollBack() throws Exception {
         var context = RuntimeEnvironment.getApplication();
         var rules = new Rules(context.getSharedPreferences("rules", 0));
-        rules.save("calendar", new Rules.Window(1080,540));
-        var before = rules.read("calendar");
+        rules.save(null, new Rules.Schedule("업무", 540, 1080, java.util.Collections.singleton("calendar")));
+        var before = rules.all();
         var source = new UpdateSource(context);
         var json = new JSONObject().put("schema", 1).put("revision", 2).put("tip", "집중 시간")
                 .put("start", "22:15").put("end", "06:00");
@@ -72,6 +72,6 @@ public class UpdateSourceTest {
         assertThrows(JSONException.class, () -> source.applyContent(json.put("revision", 3).put("end", "24:30")));
         assertThrows(JSONException.class, () -> source.applyContent(json.put("end", "22:15")));
         assertEquals(2, new UpdateSource(context).content().revision());
-        assertEquals(before, rules.read("calendar"));
+        assertEquals(before, rules.all());
     }
 }

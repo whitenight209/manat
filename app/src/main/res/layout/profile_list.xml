@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:layout_marginVertical="16dp">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/list_title" android:textAppearance="?attr/textAppearanceTitleLarge" android:textStyle="bold"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/add"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/add_profile" app:icon="@drawable/ic_add"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/profiles" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"/>
+</LinearLayout>

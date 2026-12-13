@@ -4,7 +4,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:gravity="center_vertical" android:layout_marginTop="16dp">
         <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="@string/list_title" android:textAppearance="?attr/textAppearanceTitleLarge" android:textStyle="bold"/>
+            android:text="@string/link_apps" android:textAppearance="?attr/textAppearanceTitleLarge" android:textStyle="bold"/>
         <com.google.android.material.button.MaterialButton android:id="@+id/filter"
             style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
             android:layout_height="wrap_content" app:icon="@drawable/ic_schedule"/>

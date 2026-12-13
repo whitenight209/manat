@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingVertical="8dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/cancel"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="@string/cancel"/>
+        <TextView android:id="@+id/heading" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:textStyle="bold"
+            android:textAppearance="?attr/textAppearanceTitleMedium"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/save"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/save"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/columns" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1"/>
+</LinearLayout>

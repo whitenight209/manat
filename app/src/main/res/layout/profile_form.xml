@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingTop="12dp" android:orientation="vertical">
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/name_field" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="@string/profile_name" style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/name"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" android:imeOptions="actionDone" android:maxLength="50"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView android:id="@+id/tip" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/start"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:paddingHorizontal="4dp" android:textSize="17sp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/end"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_marginStart="8dp" android:layout_height="wrap_content" android:paddingHorizontal="4dp" android:textSize="17sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/help" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/delay" android:layout_marginTop="6dp" android:textAppearance="?attr/textAppearanceBodySmall"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/remove"
+        style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:textColor="?attr/colorError" android:text="@string/remove"/>
+</LinearLayout>

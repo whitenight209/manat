@@ -1,4 +1,4 @@
-<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:layout_marginBottom="6dp" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/row_surface"
     android:foreground="?attr/selectableItemBackground">
@@ -7,9 +7,10 @@
         android:orientation="vertical" android:layout_marginHorizontal="14dp">
         <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:maxLines="2" android:ellipsize="end" android:textAppearance="?attr/textAppearanceTitleMedium"/>
-        <TextView android:id="@+id/hours" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <TextView android:id="@+id/package_name" android:maxLines="1" android:ellipsize="middle" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceBodyMedium"/>
     </LinearLayout>
-    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no"
-        android:src="@drawable/ic_chevron_right" app:tint="?attr/colorOnSurfaceVariant"/>
+    <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/linked"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:focusable="false" android:clickable="false" android:importantForAccessibility="no"/>
 </LinearLayout>

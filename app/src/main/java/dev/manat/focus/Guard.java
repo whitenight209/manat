@@ -14,11 +14,11 @@ public class Guard extends AccessibilityService {
     private final Runnable check = new Runnable() {
         public void run() {
             handler.removeCallbacks(this);
-            if (active == null || !rules.prefs.contains(active)) return;
+            if (active == null) return;
             LocalTime now = LocalTime.now();
-            Rules.Rule rule = rules.read(active);
-            if (!rule.scheduled()) return;
-            if (!rule.allows(now.getHour()*60 + now.getMinute())) {
+            Rules.State state = rules.state(active, now.getHour()*60 + now.getMinute());
+            if (state == Rules.State.UNLINKED) return;
+            if (state == Rules.State.BLOCKED) {
                 if (performGlobalAction(GLOBAL_ACTION_HOME)) {
                     active = null;
                     Toast.makeText(Guard.this,"지금은 앱 차단 시간이에요.",Toast.LENGTH_SHORT).show();

@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="208dp" android:height="22dp" android:viewportWidth="208" android:viewportHeight="22">
+    <path android:fillColor="@color/poster_gold"
+        android:pathData="M104,0Q105,10 114,11Q105,12 104,22Q103,12 94,11Q103,10 104,0M86,11l3,-3 3,3 -3,3ZM116,11l3,-3 3,3 -3,3Z"/>
+    <group android:name="sprig">
+        <path android:fillColor="@color/poster_gold"
+            android:pathData="M0,11Q55,9 84,11Q55,13 0,11M82,10C72,10 66,3 60,5C71,0 77,7 82,10M74,13C62,13 57,21 45,16C54,17 62,10 74,13"/>
+    </group>
+    <group android:scaleX="-1" android:translateX="208">
+        <path android:fillColor="@color/poster_gold"
+            android:pathData="M0,11Q55,9 84,11Q55,13 0,11M82,10C72,10 66,3 60,5C71,0 77,7 82,10M74,13C62,13 57,21 45,16C54,17 62,10 74,13"/>
+    </group>
+</vector>

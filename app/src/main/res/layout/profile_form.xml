@@ -11,14 +11,24 @@
     </com.google.android.material.textfield.TextInputLayout>
     <TextView android:id="@+id/tip" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="10dp"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
-        <com.google.android.material.button.MaterialButton android:id="@+id/start"
-            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="wrap_content" android:paddingHorizontal="4dp" android:textSize="17sp"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/end"
-            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_marginStart="8dp" android:layout_height="wrap_content" android:paddingHorizontal="4dp" android:textSize="17sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:layout_marginTop="6dp">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/repeat_days" android:textAppearance="?attr/textAppearanceTitleMedium"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/every_day"
+            style="@style/DayPreset" android:text="@string/every_day"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/weekdays"
+            style="@style/DayPreset" android:text="@string/weekdays"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/weekend"
+            style="@style/DayPreset" android:text="@string/weekend"/>
     </LinearLayout>
+    <LinearLayout android:id="@+id/days" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal"/>
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/different_times"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/different_times" android:saveEnabled="false"/>
+    <LinearLayout android:id="@+id/time_rows" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"/>
     <TextView android:id="@+id/help" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/delay" android:layout_marginTop="6dp" android:textAppearance="?attr/textAppearanceBodySmall"/>
     <com.google.android.material.button.MaterialButton android:id="@+id/remove"

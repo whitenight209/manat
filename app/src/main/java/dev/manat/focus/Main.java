@@ -90,7 +90,7 @@ public class Main extends ProfileScreen {
         List<Rules.Profile> profiles = rules.all();
         long next = Long.MAX_VALUE;
         if (profiles.isEmpty()) {
-            View card = card("첫 프로파일 만들기", "매일 반복할 차단 시간 설정",
+            View card = card("첫 프로파일 만들기", "차단할 요일과 시간 설정",
                     "공부나 업무처럼 집중할 시간을 정하고 차단할 앱을 연결하세요.");
             card.setOnClickListener(v -> edit(null));
         }

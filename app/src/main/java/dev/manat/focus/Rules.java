@@ -1,6 +1,7 @@
 package dev.manat.focus;
 
 import android.content.SharedPreferences;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.function.LongSupplier;
 import org.json.*;
@@ -22,35 +23,114 @@ final class Rules {
         if (!prefs.contains(KEY)) migrate();
     }
 
-    record Schedule(String name, int start, int end, Set<String> apps) {
-        Schedule {
-            name = name.trim();
-            if (name.isEmpty() || start == end || start < 0 || end < 0 || start >= 1440 || end >= 1440)
-                throw new IllegalArgumentException("Invalid profile");
-            apps = Collections.unmodifiableSet(new LinkedHashSet<>(apps));
-        }
-        boolean active(int minute) {
-            return start < end ? start <= minute && minute < end : minute >= start || minute < end;
+    static final int MINUTES_PER_DAY = 1440;
+    static final int DAYS = 7;
+
+    // Monday 00:00 is zero. A window belongs to the day on which it starts.
+    static int weekMinute(LocalDateTime local) {
+        return (local.getDayOfWeek().getValue() - 1) * MINUTES_PER_DAY
+                + local.getHour() * 60 + local.getMinute();
+    }
+
+    static String dayName(int day) { return "월화수목금토일".substring(day, day + 1); }
+
+    record Window(int start, int end, boolean enabled) {
+        Window {
+            if (start < 0 || end < 0 || start >= MINUTES_PER_DAY || end >= MINUTES_PER_DAY ||
+                    (enabled && start == end)) throw new IllegalArgumentException("Invalid time range");
         }
         String hours() { return time(start) + " – " + (end < start ? "다음 날 " : "") + time(end); }
+    }
+
+    record Schedule(String name, List<Window> week, Set<String> apps) {
+        Schedule(String name, int start, int end, Set<String> apps) {
+            this(name, Collections.nCopies(DAYS, new Window(start, end, true)), apps);
+        }
+
+        Schedule {
+            name = name.trim();
+            if (name.isEmpty() || week.size() != DAYS || week.stream().noneMatch(Window::enabled))
+                throw new IllegalArgumentException("Invalid profile");
+            week = Collections.unmodifiableList(new ArrayList<>(week));
+            apps = Collections.unmodifiableSet(new LinkedHashSet<>(apps));
+        }
+
+        boolean daily() { return Collections.frequency(week, week.get(0)) == DAYS; }
+
+        private boolean covers(int day, int minute) {
+            Window w = week.get(day);
+            return w.enabled && minute >= w.start && (w.end < w.start || minute < w.end);
+        }
+
+        private boolean carriesOver(int day, int minute) {
+            Window w = week.get(day);
+            return w.enabled && w.end < w.start && minute < w.end;
+        }
+
+        boolean active(int weekMinute) {
+            int day = weekMinute / MINUTES_PER_DAY, minute = weekMinute % MINUTES_PER_DAY;
+            return covers(day, minute) || carriesOver((day + DAYS - 1) % DAYS, minute);
+        }
+
+        String activeHours(int weekMinute) {
+            if (daily()) return week.get(0).hours();
+            int day = weekMinute / MINUTES_PER_DAY, minute = weekMinute % MINUTES_PER_DAY;
+            int previous = (day + DAYS - 1) % DAYS;
+            List<String> lines = new ArrayList<>();
+            if (carriesOver(previous, minute)) lines.add(dayName(previous) + " " + week.get(previous).hours());
+            if (covers(day, minute)) lines.add(dayName(day) + " " + week.get(day).hours());
+            return String.join("\n", lines);
+        }
+
+        String hours() {
+            if (daily()) return week.get(0).hours();
+            Map<Window, List<String>> groups = new LinkedHashMap<>();
+            for (int day = 0; day < DAYS; day++) {
+                Window w = week.get(day);
+                if (w.enabled) groups.computeIfAbsent(w, key -> new ArrayList<>()).add(dayName(day));
+            }
+            List<String> lines = new ArrayList<>();
+            groups.forEach((w, names) -> {
+                String days = String.join("·", names);
+                String label = switch (days) {
+                    case "월·화·수·목·금" -> "평일";
+                    case "토·일" -> "주말";
+                    default -> days;
+                };
+                lines.add(label + "  " + w.hours());
+            });
+            return String.join("\n", lines);
+        }
 
         boolean relaxes(Schedule old) {
             if (old.apps.isEmpty()) return false;
             if (!apps.containsAll(old.apps)) return true;
-            for (int m = 0; m < 1440; m++) if (old.active(m) && !active(m)) return true;
+            for (int m = 0; m < DAYS * MINUTES_PER_DAY; m++) if (old.active(m) && !active(m)) return true;
             return false;
         }
 
         JSONObject json() throws JSONException {
-            return new JSONObject().put("name", name).put("start", start).put("end", end)
-                    .put("apps", new JSONArray(apps));
+            JSONObject json = new JSONObject().put("name", name).put("apps", new JSONArray(apps));
+            if (daily()) return json.put("start", week.get(0).start).put("end", week.get(0).end);
+            JSONArray days = new JSONArray();
+            for (Window w : week) days.put(new JSONObject().put("start", w.start)
+                    .put("end", w.end).put("enabled", w.enabled));
+            return json.put("week", days);
         }
 
         static Schedule parse(JSONObject json) throws JSONException {
             Set<String> apps = new LinkedHashSet<>();
             JSONArray packages = json.getJSONArray("apps");
             for (int i = 0; i < packages.length(); i++) apps.add(packages.getString(i));
-            return new Schedule(json.getString("name"), json.getInt("start"), json.getInt("end"), apps);
+            String name = json.getString("name");
+            if (!json.has("week")) return new Schedule(name, json.getInt("start"), json.getInt("end"), apps);
+            JSONArray days = json.getJSONArray("week");
+            List<Window> week = new ArrayList<>();
+            for (int d = 0; d < DAYS; d++) {
+                JSONObject w = days.getJSONObject(d);
+                week.add(new Window(w.getInt("start"), w.getInt("end"), w.getBoolean("enabled")));
+            }
+            return new Schedule(name, week, apps);
         }
     }
 
@@ -65,15 +145,15 @@ final class Rules {
 
     enum State { UNLINKED, ALLOWED, BLOCKED }
 
-    State state(String pkg, int minute) {
+    State state(String pkg, int weekMinute) {
         State result = State.UNLINKED;
         for (Profile profile : all()) {
             if (profile.current.apps.contains(pkg)) {
-                if (profile.current.active(minute)) return State.BLOCKED;
+                if (profile.current.active(weekMinute)) return State.BLOCKED;
                 result = State.ALLOWED;
             }
             if (profile.target != null && profile.target.apps.contains(pkg)) {
-                if (profile.target.active(minute)) return State.BLOCKED;
+                if (profile.target.active(weekMinute)) return State.BLOCKED;
                 result = State.ALLOWED;
             }
         }

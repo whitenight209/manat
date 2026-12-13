@@ -13,5 +13,22 @@
     <string name="save">저장</string>
     <string name="cancel">취소</string>
     <string name="remove">삭제</string>
-    <string name="delay">매일 반복됩니다. 차단 시간을 줄이거나 앱 연결을 해제하면 24시간 뒤에 반영됩니다.</string>
+    <string name="delay">선택한 요일에 매주 반복됩니다. 요일 제외, 차단 시간 단축, 앱 연결 해제는 24시간 뒤에 적용됩니다.</string>
+    <string name="focus_title">지금은 집중할 시간이에요</string>
+    <string name="focus_home">집중 이어가기</string>
+    <string name="focus_app">%1$s 차단 중</string>
+    <string name="focus_remaining">차단 해제까지</string>
+    <string name="focus_ongoing">계속 차단 중</string>
+    <string name="focus_allday">차단 일정이 이어집니다</string>
+    <string name="focus_timer">%1$02d:%2$02d:%3$02d</string>
+    <string name="repeat_days">반복 요일</string>
+    <string name="every_day">매일</string>
+    <string name="weekdays">평일</string>
+    <string name="weekend">주말</string>
+    <string name="different_times">요일별로 다른 시간 설정</string>
+    <string name="pick_day">차단할 요일을 하나 이상 선택하세요.</string>
+    <string name="invalid_range">시작과 종료 시각을 다르게 선택하세요.</string>
+    <string name="start_time">시작\n%1$s</string>
+    <string name="end_time">종료\n%1$s</string>
+    <string name="next_day_end">다음 날 종료\n%1$s</string>
 </resources>

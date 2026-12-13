@@ -15,8 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.android.material.timepicker.MaterialTimePicker;
-import com.google.android.material.timepicker.TimeFormat;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -29,11 +27,11 @@ public class ProfileEditor extends ProfileScreen {
     private List<App> apps = Collections.emptyList();
     private Rules rules;
     private String id;
-    private int start, end;
+    private WeekEditor times;
     private EditText search, name;
     private TextInputLayout field;
-    private TextView empty, help;
-    private MaterialButton filter, from, until;
+    private TextView empty;
+    private MaterialButton filter;
     private boolean selectedOnly, loaded;
     private RecyclerView list;
 
@@ -45,11 +43,7 @@ public class ProfileEditor extends ProfileScreen {
         if (id != null && (profile == null || profile.pending())) { finish(); return; }
         var content = new UpdateSource(this).content();
         var initial = profile == null ? null : profile.current();
-        start = initial == null ? content.start() : initial.start();
-        end = initial == null ? content.end() : initial.end();
         if (state != null) {
-            start = state.getInt("start");
-            end = state.getInt("end");
             selectedOnly = state.getBoolean("filter");
             selected.addAll(state.getStringArrayList("selected"));
         } else if (initial != null) selected.addAll(initial.apps());
@@ -77,12 +71,7 @@ public class ProfileEditor extends ProfileScreen {
         TextView tip = form.findViewById(R.id.tip);
         tip.setText(content.tip());
         tip.setVisibility(initial == null ? View.VISIBLE : View.GONE);
-        from = form.findViewById(R.id.start);
-        until = form.findViewById(R.id.end);
-        help = form.findViewById(R.id.help);
-        bindTime(from, true);
-        bindTime(until, false);
-        updateTime();
+        times = new WeekEditor(this, form, initial, content.start(), content.end(), state);
         View remove = form.findViewById(R.id.remove);
         remove.setVisibility(initial == null ? View.GONE : View.VISIBLE);
         remove.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
@@ -118,12 +107,13 @@ public class ProfileEditor extends ProfileScreen {
     private void save() {
         String title = name.getText().toString().trim();
         field.setError(title.isEmpty() ? "프로파일 이름을 입력하세요." : null);
-        if (title.isEmpty() || start == end) {
+        if (title.isEmpty() || times.error() != null) {
             list.scrollToPosition(0);
             if (title.isEmpty()) name.requestFocus();
+            else Toast.makeText(this, times.error(), Toast.LENGTH_SHORT).show();
             return;
         }
-        Rules.Schedule target = new Rules.Schedule(title, start, end, selected);
+        Rules.Schedule target = new Rules.Schedule(title, times.week(), selected);
         if (id != null) {
             var previous = rules.get(id);
             if (previous == null || previous.pending()) {
@@ -137,38 +127,9 @@ public class ProfileEditor extends ProfileScreen {
         finish();
     }
 
-    private void bindTime(MaterialButton button, boolean first) {
-        String tag = first ? "start" : "end";
-        if (getSupportFragmentManager().findFragmentByTag(tag) instanceof MaterialTimePicker restored)
-            listen(restored, first);
-        button.setOnClickListener(v -> {
-            int minute = first ? start : end;
-            MaterialTimePicker picker = new MaterialTimePicker.Builder().setTimeFormat(TimeFormat.CLOCK_24H)
-                    .setHour(minute / 60).setMinute(minute % 60).setTitleText(first ? "차단 시작" : "차단 종료").build();
-            listen(picker, first);
-            picker.show(getSupportFragmentManager(), tag);
-        });
-    }
-
-    private void listen(MaterialTimePicker picker, boolean first) {
-        picker.addOnPositiveButtonClickListener(v -> {
-            int value = picker.getHour() * 60 + picker.getMinute();
-            if (first) start = value;
-            else end = value;
-            updateTime();
-        });
-    }
-
-    private void updateTime() {
-        from.setText("시작\n" + Rules.time(start));
-        until.setText((end < start ? "다음 날 종료\n" : "종료\n") + Rules.time(end));
-        help.setText(start == end ? "시작과 종료 시각을 다르게 선택하세요." : getString(R.string.delay));
-    }
-
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
-        state.putInt("start", start);
-        state.putInt("end", end);
+        times.saveState(state);
         state.putString("name", name.getText().toString());
         state.putBoolean("filter", selectedOnly);
         state.putStringArrayList("selected", new ArrayList<>(selected));

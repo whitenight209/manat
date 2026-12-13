@@ -48,7 +48,7 @@ public class UpdateDialog extends DialogFragment {
         MaterialButton action = new MaterialButton(context);
         body.addView(action);
         model.app.observe(this, status -> {
-            app.setText("마나트 v" + model.source.installed.versionName + "\n" + status.message());
+            app.setText(getString(R.string.app_name) + " v" + model.source.installed.versionName + "\n" + status.message());
             action.setEnabled(!status.busy());
             action.setText(status.apk() != null ? "설치하기" :
                     status.release() != null ? "v" + status.release().version() + " 다운로드" : "새 버전 확인");

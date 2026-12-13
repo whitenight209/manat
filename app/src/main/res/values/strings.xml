@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">마나트</string>
+    <string name="app_name">manat</string>
     <string name="test_title">설치 테스트</string>
     <string name="test_summary">이 버전에서는 시간을 저장해도 앱이 차단되지 않습니다.</string>
     <string name="list_title">앱별 차단 시간</string>

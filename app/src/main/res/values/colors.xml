@@ -1,12 +1,13 @@
 <resources>
-    <color name="ink">#003C3D</color>
-    <color name="poster_ink">#082F30</color>
-    <color name="poster_gold">#F5C675</color>
-    <color name="poster_cream">#FFF0D4</color>
-    <color name="primary">#08635C</color>
+    <color name="ink">#31156B</color>
+    <color name="poster_ink">#261444</color>
+    <color name="poster_gold">#FFD182</color>
+    <color name="poster_cream">#FFF4E4</color>
+    <color name="poster_secondary">#E1D3F8</color>
+    <color name="poster_button">#D5BDFF</color>
+    <color name="primary">#5044C7</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="container">#D5EDE5</color>
-    <color name="on_container">#073E39</color>
-    <color name="surface">#FBF8F1</color>
-    <color name="card_surface">#FFFFFF</color>
+    <color name="container">#E6E1FF</color>
+    <color name="on_container">#302288</color>
+    <color name="surface">#F8F8FF</color>
 </resources>

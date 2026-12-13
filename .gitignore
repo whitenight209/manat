@@ -5,3 +5,7 @@ local.properties
 *.jks
 .idea/
 .DS_Store
+
+node_modules/
+dist/
+/manat.live

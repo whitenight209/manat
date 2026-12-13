@@ -2,7 +2,6 @@ package dev.manat.focus;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Matrix;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -32,17 +31,7 @@ public class FocusScreen extends AppCompatActivity {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.focus_screen);
         LinearLayout layout = findViewById(R.id.composition);
-        ImageView portrait = findViewById(R.id.portrait);
-        // Keep the forehead star and the eyes in view on wide, shallow panels.
-        portrait.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            int width = portrait.getDrawable().getIntrinsicWidth();
-            int height = portrait.getDrawable().getIntrinsicHeight();
-            float scale = Math.max(v.getWidth() / (float) width, v.getHeight() / (float) height);
-            Matrix crop = new Matrix();
-            crop.setScale(scale, scale);
-            crop.postTranslate((v.getWidth() - width * scale) * 0.59f, (v.getHeight() - height * scale) * 0.24f);
-            portrait.setImageMatrix(crop);
-        });
+        PortraitView portrait = findViewById(R.id.portrait);
         var config = getResources().getConfiguration();
         if (config.screenWidthDp >= 600 && config.screenWidthDp > config.screenHeightDp) {
             layout.setOrientation(LinearLayout.HORIZONTAL);

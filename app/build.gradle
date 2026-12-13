@@ -1,4 +1,4 @@
-plugins { id 'com.android.application' version '8.13.2' }
+plugins { id 'com.android.application' version '8.13.0' }
 
 android {
     namespace 'dev.manat.focus'
@@ -9,8 +9,8 @@ android {
         applicationId 'dev.manat.focus'
         minSdk 26
         targetSdk 36
-        versionCode 11
-        versionName '0.6.0'
+        versionCode 12
+        versionName '0.7.0'
     }
     if (System.getenv('SIGN_FILE')) {
         signingConfigs {
@@ -25,7 +25,23 @@ android {
     }
 }
 dependencies {
+    implementation project(':capacitor-android')
     implementation 'com.google.android.material:material:1.12.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.14.1'
 }
+
+def webBuild = tasks.register('webBuild', Exec) {
+    workingDir rootDir
+    inputs.files(rootProject.fileTree('web'), rootProject.fileTree('public'),
+            rootProject.files('index.html', 'package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts'),
+            file('src/main/res/drawable-nodpi/manat_emblem.webp'))
+    outputs.dir(rootProject.file('dist'))
+    commandLine 'npm', 'run', 'build'
+}
+def webAssets = tasks.register('webAssets', Sync) {
+    from(webBuild) { into 'public' }
+    into layout.buildDirectory.dir('webAssets')
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir("webAssets"))
+preBuild.dependsOn webAssets

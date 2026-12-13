@@ -1,5 +1,0 @@
-<resources>
-    <dimen name="art_width">64dp</dimen>
-    <integer name="columns">2</integer>
-    <dimen name="gutter">24dp</dimen>
-</resources>

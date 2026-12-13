@@ -1,19 +1,7 @@
 <resources>
     <string name="app_name">manat</string>
-    <string name="disclosure">manat는 접근성 서비스로 현재 열린 앱의 패키지 이름을 확인하고, 차단 시간에 해당 앱이 열리면 홈 화면으로 이동합니다. 화면 내용은 읽지 않으며 설정은 기기에만 저장됩니다.\n\n접근성 설정에서 manat를 선택해 사용을 켜세요.</string>
-    <string name="access">접근성 설정</string>
-    <string name="list_title">내 프로파일</string>
-    <string name="search_hint">앱 이름 검색</string>
+    <string name="disclosure">manat는 접근성 서비스로 현재 열린 앱의 패키지 이름을 확인하고, 차단 시간에 해당 앱이 열리면 차단 화면을 표시합니다. 차단 화면을 열 수 없으면 홈으로 이동합니다. 화면 내용은 읽지 않으며 설정은 기기에만 저장됩니다.\n\n접근성 설정에서 manat를 선택해 사용을 켜세요.</string>
     <bool name="light_bars">true</bool>
-    <string name="updates">업데이트</string>
-    <string name="granted">권한 있음</string>
-    <string name="add_profile">새 프로파일</string>
-    <string name="link_apps">앱 연결</string>
-    <string name="profile_name">프로파일 이름</string>
-    <string name="save">저장</string>
-    <string name="cancel">취소</string>
-    <string name="remove">삭제</string>
-    <string name="delay">선택한 요일에 매주 반복됩니다. 요일 제외, 차단 시간 단축, 앱 연결 해제는 24시간 뒤에 적용됩니다.</string>
     <string name="focus_title">지금은 집중할 시간이에요</string>
     <string name="focus_home">집중 이어가기</string>
     <string name="focus_app">%1$s 차단 중</string>
@@ -21,14 +9,4 @@
     <string name="focus_ongoing">계속 차단 중</string>
     <string name="focus_allday">차단 일정이 이어집니다</string>
     <string name="focus_timer">%1$02d:%2$02d:%3$02d</string>
-    <string name="repeat_days">반복 요일</string>
-    <string name="every_day">매일</string>
-    <string name="weekdays">평일</string>
-    <string name="weekend">주말</string>
-    <string name="different_times">요일별로 다른 시간 설정</string>
-    <string name="pick_day">차단할 요일을 하나 이상 선택하세요.</string>
-    <string name="invalid_range">시작과 종료 시각을 다르게 선택하세요.</string>
-    <string name="start_time">시작\n%1$s</string>
-    <string name="end_time">종료\n%1$s</string>
-    <string name="next_day_end">다음 날 종료\n%1$s</string>
 </resources>

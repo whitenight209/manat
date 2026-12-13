@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="focus_section_gap">22dp</dimen>
+    <dimen name="focus_bottom">32dp</dimen>
+</resources>

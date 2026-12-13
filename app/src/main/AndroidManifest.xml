@@ -15,8 +15,7 @@
         android:allowBackup="false" android:theme="@style/AppTheme">
         <activity android:name=".FocusScreen" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="${applicationId}.focus" android:noHistory="true" android:theme="@style/FocusTheme"/>
-        <activity android:name=".ProfileEditor" android:exported="false" android:windowSoftInputMode="adjustResize"/>
-        <activity android:name=".Main" android:windowSoftInputMode="adjustResize" android:exported="true">
+        <activity android:name=".Main" android:launchMode="singleTask" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density|locale|layoutDirection|navigation" android:windowSoftInputMode="adjustResize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

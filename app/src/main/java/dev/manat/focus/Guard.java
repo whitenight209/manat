@@ -11,7 +11,9 @@ public class Guard extends AccessibilityService {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private String active;
     private Rules rules;
+    private boolean opening;
     private final Runnable fallback = () -> {
+        opening = false;
         if (active != null && performGlobalAction(GLOBAL_ACTION_HOME)) active = null;
     };
     private final Runnable check = new Runnable() {
@@ -22,9 +24,11 @@ public class Guard extends AccessibilityService {
             Rules.State state = rules.state(active, Rules.weekMinute(now));
             if (state == Rules.State.UNLINKED) return;
             if (state == Rules.State.BLOCKED) {
+                opening = true;
                 startActivity(new Intent(Guard.this, FocusScreen.class)
                         .putExtra("package", active)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                                | Intent.FLAG_ACTIVITY_NO_ANIMATION));
                 // Some launchers restrict background activities. Fall back to Home only
                 // if the blocked app still owns the foreground after the launch.
                 handler.postDelayed(fallback, 1200);
@@ -36,8 +40,13 @@ public class Guard extends AccessibilityService {
     @Override protected void onServiceConnected() { rules = new Rules(getSharedPreferences("rules",0)); }
     @Override public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event.getPackageName() == null || rules == null) return;
+        String pkg = event.getPackageName().toString();
+        // Splash screens and dialogs may report the same app again before FocusScreen
+        // owns the window. Keep the original fallback deadline for that launch.
+        if (opening && pkg.equals(active)) return;
         handler.removeCallbacks(fallback);
-        active = event.getPackageName().toString();
+        opening = false;
+        active = pkg;
         check.run();
     }
     @Override public void onInterrupt() {}

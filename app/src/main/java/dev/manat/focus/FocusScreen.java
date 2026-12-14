@@ -26,7 +26,6 @@ public class FocusScreen extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        pkg = getIntent().getStringExtra("package");
         rules = new Rules(getSharedPreferences("rules", MODE_PRIVATE));
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.focus_screen);
@@ -43,21 +42,35 @@ public class FocusScreen extends AppCompatActivity {
             view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
             return insets;
         });
-        String name = pkg;
-        PackageManager pm = getPackageManager();
-        try {
-            var app = pm.getApplicationInfo(pkg, 0);
-            name = app.loadLabel(pm).toString();
-            ((ImageView)findViewById(R.id.blocked_icon)).setImageDrawable(app.loadIcon(pm));
-        } catch (PackageManager.NameNotFoundException e) {
-            findViewById(R.id.blocked_icon).setVisibility(View.GONE);
-        }
-        ((TextView)findViewById(R.id.blocked_name)).setText(getString(R.string.focus_app, name));
+        bindApp(getIntent());
         remaining = findViewById(R.id.remaining);
         findViewById(R.id.continue_focus).setOnClickListener(v -> home());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { home(); }
         });
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        // onResume refreshes the timer and profiles after intent delivery.
+        if (!pkg.equals(intent.getStringExtra("package"))) bindApp(intent);
+    }
+
+    private void bindApp(Intent intent) {
+        pkg = intent.getStringExtra("package");
+        String name = pkg;
+        ImageView icon = findViewById(R.id.blocked_icon);
+        PackageManager pm = getPackageManager();
+        try {
+            var app = pm.getApplicationInfo(pkg, 0);
+            name = app.loadLabel(pm).toString();
+            icon.setImageDrawable(app.loadIcon(pm));
+            icon.setVisibility(View.VISIBLE);
+        } catch (PackageManager.NameNotFoundException e) {
+            icon.setVisibility(View.GONE);
+        }
+        ((TextView)findViewById(R.id.blocked_name)).setText(getString(R.string.focus_app, name));
     }
 
     private void home() {

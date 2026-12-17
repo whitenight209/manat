@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">manat</string>
-    <string name="disclosure">manat는 접근성 서비스로 현재 열린 앱의 패키지 이름을 확인하고, 차단 시간에 해당 앱이 열리면 차단 화면을 표시합니다. 차단 화면을 열 수 없으면 홈으로 이동합니다. 화면 내용은 읽지 않으며 설정은 기기에만 저장됩니다.\n\n접근성 설정에서 manat를 선택해 사용을 켜세요.</string>
+    <string name="app_name">Manat</string>
+    <string name="disclosure">Manat는 접근성 서비스로 현재 열린 앱의 패키지 이름을 확인하고, 차단 시간에 해당 앱이 열리면 차단 화면을 표시합니다. 차단 화면을 열 수 없으면 홈으로 이동합니다. 화면 내용은 읽지 않으며 설정은 기기에만 저장됩니다.\n\n접근성 설정에서 Manat를 선택해 사용을 켜세요.</string>
     <bool name="light_bars">true</bool>
     <string name="focus_title">지금은 집중할 시간이에요</string>
     <string name="focus_home">집중 이어가기</string>

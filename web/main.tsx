@@ -138,7 +138,7 @@ function App() {
     return (
       <IonApp>
         <div className="loading">
-          {failed ? <IonButton onClick={refresh}>다시 불러오기</IonButton> : 'manat'}
+          {failed ? <IonButton onClick={refresh}>다시 불러오기</IonButton> : 'Manat'}
         </div>
       </IonApp>
     )
@@ -149,7 +149,7 @@ function App() {
           <>
             <header>
               <img className="logo" src={emblem} alt="" />
-              <h1>manat</h1>
+              <h1>Manat</h1>
               <IonButton fill="clear" onClick={() => go('updates')}>
                 <IonIcon slot="start" icon={refreshOutline} />
                 {pending || update?.release ? '새 버전' : '업데이트'}
@@ -266,7 +266,7 @@ function App() {
               {update && (
                 <section>
                   <div className="card">
-                    <h2>manat v{update.version}</h2>
+                    <h2>Manat v{update.version}</h2>
                     <p>차단 기능이나 권한 변경에는 APK 설치가 필요합니다.</p>
                     <p>{update.message}</p>
                     <IonButton
